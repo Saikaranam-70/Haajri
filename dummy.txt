@@ -1,0 +1,540 @@
+/* ============================================================
+   Haajri Navbar — Navbar.css
+   Transparent → Glossy on scroll | Mobile dropdowns
+   ============================================================ */
+
+:root {
+  --gold: #c9a227;
+  --gold-hover: #e8b830;
+  --navy: #1a1f36;
+  --white: #ffffff;
+  --nav-height: 68px;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Base nav ────────────────────────────────────────────── */
+.haajri-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--nav-height);
+
+  /* FULLY TRANSPARENT */
+  background: transparent !important;
+  border-bottom: none;
+  backdrop-filter: none;
+
+  transition: all 0.35s ease;
+}
+/* Scrolled state — glossy frosted glass */
+.haajri-nav.scrolled {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border-bottom: 1px solid rgba(201, 162, 39, 0.18);
+  box-shadow: 0 4px 32px rgba(26, 31, 54, 0.08);
+}
+
+/* ── Inner layout ────────────────────────────────────────── */
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0 2rem;
+  gap: 1rem;
+}
+
+/* ── Logo ────────────────────────────────────────────────── */
+.logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logo-wrap img {
+  height: 36px;
+  width: auto;
+  transition: filter 0.3s var(--ease);
+}
+
+/* Logo stays natural — remove this block if your hero is dark and you want a white logo */
+/* .haajri-nav:not(.scrolled) .logo-wrap img { filter: brightness(0) invert(1); } */
+
+/* ── Desktop nav links ───────────────────────────────────── */
+.desktop-links {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+  flex: 1;
+  justify-content: center;
+}
+
+.desktop-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+  flex-shrink: 0;
+}
+
+/* Nav text color — navy by default, white only when explicitly over dark hero */
+.nav-btn,
+.nav-link-plain {
+  background: none;
+  border: none;
+  padding: 0.5rem 0.8rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--navy);
+  cursor: pointer;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  transition: color 0.2s var(--ease), background 0.2s var(--ease);
+  white-space: nowrap;
+}
+
+/* Add class "over-dark-hero" to <nav> when hero bg is dark */
+.haajri-nav.over-dark-hero .nav-btn,
+.haajri-nav.over-dark-hero .nav-link-plain {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.haajri-nav.scrolled .nav-btn,
+.haajri-nav.scrolled .nav-link-plain {
+  color: var(--navy);
+}
+
+.nav-btn:hover,
+.nav-link-plain:hover,
+.nav-btn.active {
+  color: var(--gold);
+  background: rgba(201, 162, 39, 0.08);
+}
+
+.chevron {
+  font-size: 0.55rem;
+  transition: transform 0.25s var(--ease);
+  display: inline-block;
+}
+
+.nav-btn.active .chevron {
+  transform: rotate(180deg);
+}
+
+/* Contact button — navy by default */
+.contact-btn {
+  border: 1.5px solid var(--navy);
+  border-radius: 50px;
+  padding: 0.42rem 1.15rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--navy);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: all 0.2s var(--ease);
+  white-space: nowrap;
+  margin-left: 0.4rem;
+}
+
+/* White variant when over dark hero */
+.haajri-nav.over-dark-hero .contact-btn {
+  border-color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.haajri-nav.scrolled .contact-btn {
+  border-color: var(--navy);
+  color: var(--navy);
+}
+
+.contact-btn:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #fff !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(201, 162, 39, 0.4);
+}
+
+/* ── Mega Menu ───────────────────────────────────────────── */
+.mega-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 2px solid var(--gold);
+  box-shadow: 0 16px 48px rgba(26, 31, 54, 0.12);
+  animation: megaFadeIn 0.2s var(--ease) both;
+  z-index: 999;
+}
+
+@keyframes megaFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mega-inner {
+  display: flex;
+  gap: 0;
+  padding: 1.75rem 2rem 2rem;
+}
+
+.mega-col {
+  flex: 1;
+  padding: 0 1.5rem;
+  border-right: 1px solid #f0f0f0;
+}
+
+.mega-col:first-child {
+  padding-left: 0;
+}
+
+.mega-col:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.mega-group-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mega-divider {
+  height: 2px;
+  width: 28px;
+  background: var(--gold);
+  border-radius: 2px;
+  margin-bottom: 12px;
+}
+
+.mega-item {
+  margin-bottom: 10px;
+}
+
+.mega-item-name {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--navy);
+  text-decoration: none;
+  display: block;
+  line-height: 1.3;
+  transition: color 0.15s;
+}
+
+.mega-item-name:hover {
+  color: var(--gold);
+}
+
+.mega-item-desc {
+  font-size: 0.76rem;
+  color: #888;
+  line-height: 1.45;
+}
+
+/* ── Hamburger ───────────────────────────────────────────── */
+.hamburger {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.hamburger:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.haajri-nav.scrolled .hamburger:hover {
+  background: rgba(26, 31, 54, 0.06);
+}
+
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--navy);
+  border-radius: 2px;
+  transition: background 0.3s var(--ease), transform 0.3s var(--ease), opacity 0.3s;
+}
+
+.haajri-nav.over-dark-hero .hamburger span {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.haajri-nav.scrolled .hamburger span {
+  background: var(--navy);
+}
+
+/* Hamburger → X animation */
+.hamburger.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ── Mobile Drawer ───────────────────────────────────────── */
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  display: flex;
+}
+
+.drawer-panel {
+  width: min(320px, 88vw);
+  background: #fff;
+  height: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  animation: drawerSlide 0.28s var(--ease);
+  box-shadow: 4px 0 40px rgba(0, 0, 0, 0.18);
+}
+
+@keyframes drawerSlide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.drawer-overlay {
+  flex: 1;
+  background: rgba(15, 18, 36, 0.45);
+  backdrop-filter: blur(2px);
+  animation: overlayFade 0.28s ease;
+}
+
+@keyframes overlayFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 1.25rem 0.85rem;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.drawer-header .logo-wrap img {
+  filter: none !important;
+  height: 32px;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: #888;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.15s, color 0.15s;
+}
+
+.close-btn:hover {
+  background: #f5f5f5;
+  color: var(--navy);
+}
+
+/* Mobile nav items */
+.drawer-nav {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 0;
+  flex: 1;
+}
+
+.drawer-section {
+  border-bottom: 1px solid #f5f5f5;
+}
+
+/* Accordion toggle */
+.drawer-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--navy);
+  background: none;
+  border: none;
+  width: 100%;
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.15s, background 0.15s;
+  letter-spacing: 0.01em;
+}
+
+.drawer-toggle:hover {
+  color: var(--gold);
+  background: rgba(201, 162, 39, 0.04);
+}
+
+.drawer-toggle.open {
+  color: var(--gold);
+}
+
+.drawer-chevron {
+  font-size: 0.55rem;
+  transition: transform 0.25s var(--ease);
+  color: #aaa;
+}
+
+.drawer-toggle.open .drawer-chevron {
+  transform: rotate(180deg);
+  color: var(--gold);
+}
+
+/* Accordion content */
+.drawer-submenu {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.35s var(--ease);
+  background: #fafafa;
+}
+
+.drawer-submenu.open {
+  max-height: 1200px;
+}
+
+.drawer-submenu-group {
+  padding: 0.6rem 1.25rem 0.5rem 1.5rem;
+}
+
+.drawer-submenu-group-title {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #aaa;
+  margin-bottom: 6px;
+}
+
+.drawer-sub-item {
+  display: block;
+  padding: 0.5rem 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--navy);
+  text-decoration: none;
+  transition: color 0.15s;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.drawer-sub-item:last-child {
+  border-bottom: none;
+}
+
+.drawer-sub-item:hover {
+  color: var(--gold);
+}
+
+/* Plain drawer links */
+.drawer-link {
+  display: block;
+  padding: 0.85rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--navy);
+  text-decoration: none;
+  border-bottom: 1px solid #f5f5f5;
+  transition: color 0.15s, background 0.15s;
+  letter-spacing: 0.01em;
+}
+
+.drawer-link:hover {
+  color: var(--gold);
+  background: rgba(201, 162, 39, 0.04);
+}
+
+/* Drawer CTA */
+.drawer-cta {
+  padding: 1.25rem;
+  border-top: 1px solid #f0f0f0;
+  margin-top: auto;
+}
+
+.drawer-contact-btn {
+  display: block;
+  text-align: center;
+  padding: 0.8rem 1rem;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border-radius: 50px;
+  transition: background 0.2s, transform 0.2s;
+  letter-spacing: 0.02em;
+}
+
+.drawer-contact-btn:hover {
+  background: var(--gold);
+  transform: translateY(-1px);
+  color: #fff;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 991px) {
+  .desktop-links,
+  .desktop-actions {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
+
+@media (min-width: 992px) {
+  .hamburger {
+    display: none;
+  }
+}

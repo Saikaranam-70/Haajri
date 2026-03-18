@@ -1,0 +1,197 @@
+/* ── WRAPPER ─────────────────────────────────────────────────────── */
+.cs-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  padding: 56px 40px;
+  max-width: 1280px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+/* ── LEFT ────────────────────────────────────────────────────────── */
+.cs-left {
+  flex-shrink: 0;
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cs-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #a06800;
+  background: rgba(240, 165, 0, 0.1);
+  border: 1px solid rgba(240, 165, 0, 0.28);
+  border-radius: 100px;
+  padding: 4px 12px;
+  width: fit-content;
+}
+.cs-eyebrow::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f0a500;
+  display: inline-block;
+}
+
+.cs-heading {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(22px, 2.4vw, 32px);
+  font-weight: 800;
+  color: #1a0f00;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+.cs-heading-accent {
+  color: #d4900a;
+}
+
+.cs-line {
+  width: 40px;
+  height: 3px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #f5c842, #f0a500);
+}
+
+/* ── RIGHT ───────────────────────────────────────────────────────── */
+.cs-right {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+
+/* fade masks on edges */
+.cs-fade-left,
+.cs-fade-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 72px;
+  z-index: 2;
+  pointer-events: none;
+}
+.cs-fade-left {
+  left: 0;
+  background: linear-gradient(to right, #fef3c7, transparent);
+}
+.cs-fade-right {
+  right: 0;
+  background: linear-gradient(to left, #fef3c7, transparent);
+}
+
+.cs-track-wrap {
+  overflow: hidden;
+}
+
+/* infinite scroll track */
+.cs-track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  animation: cs-scroll 28s linear infinite;
+}
+.cs-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes cs-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-33.333%); }
+}
+
+/* individual logo card */
+.cs-logo {
+  flex-shrink: 0;
+  width: 130px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 253, 245, 0.85);
+  border: 1px solid rgba(200, 160, 0, 0.18);
+  border-radius: 14px;
+  padding: 12px 18px;
+  backdrop-filter: blur(6px);
+  transition: border-color .22s, box-shadow .22s, transform .22s;
+}
+.cs-logo:hover {
+  border-color: rgba(240, 165, 0, 0.45);
+  box-shadow: 0 6px 20px rgba(180, 120, 0, 0.12);
+  transform: translateY(-3px);
+}
+.cs-logo img {
+  max-width: 100%;
+  max-height: 42px;
+  object-fit: contain;
+  /* filter: grayscale(1) opacity(0.65); */
+  transition: filter .22s;
+}
+.cs-logo:hover img {
+  filter: grayscale(0) opacity(1);
+}
+
+/* ── RESPONSIVE ──────────────────────────────────────────────────── */
+
+/* tablet — tighten gap */
+@media (max-width: 1024px) {
+  .cs-wrapper {
+    gap: 32px;
+    padding: 48px 28px;
+  }
+  .cs-left {
+    width: 210px;
+  }
+}
+
+/* small tablet — stack vertically */
+@media (max-width: 768px) {
+  .cs-wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+    padding: 40px 24px;
+  }
+  .cs-left {
+    width: 100%;
+  }
+  .cs-heading {
+    font-size: clamp(24px, 5vw, 32px);
+  }
+  /* full bleed slider on mobile */
+  .cs-right {
+    width: calc(100% + 48px);
+    margin-left: -24px;
+  }
+  .cs-fade-left,
+  .cs-fade-right {
+    background: linear-gradient(to right, #fdf8ee, transparent);
+    width: 48px;
+  }
+  .cs-fade-right {
+    background: linear-gradient(to left, #fdf8ee, transparent);
+  }
+}
+
+@media (max-width: 480px) {
+  .cs-wrapper {
+    padding: 32px 18px;
+  }
+  .cs-logo {
+    width: 110px;
+    height: 62px;
+    padding: 10px 14px;
+  }
+  .cs-logo img {
+    max-height: 36px;
+  }
+}

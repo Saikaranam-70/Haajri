@@ -1,0 +1,27 @@
+/* *{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: white;
+} */
+/* Scrollbar size */
+::-webkit-scrollbar {
+  width: 3px;   /* vertical scrollbar */
+  height: 3px;  /* horizontal scrollbar */
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: #111;
+}
+
+/* Scroll handle */
+::-webkit-scrollbar-thumb {
+  background: #FFD000;
+  border-radius: 10px;
+}
+
+/* Hover effect */
+::-webkit-scrollbar-thumb:hover {
+  background: #ffea00;
+}

@@ -1,0 +1,25 @@
+.custom-arrow span {
+  background-color: #0d6efd;
+  border-radius: 50%;
+  padding: 15px;
+}
+
+.carousel-control-prev {
+  left: -50px;
+}
+
+.carousel-control-next {
+  right: -50px;
+}
+
+@media (max-width:768px) {
+
+  .carousel-control-prev {
+    left: 0;
+  }
+
+  .carousel-control-next {
+    right: 0;
+  }
+
+}
