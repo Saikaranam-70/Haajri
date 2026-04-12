@@ -1,0 +1,133 @@
+
+C:\Users\KARANAM SAI\Desktop\Haajri\client\src\IndustryPages\Construction\BuildersDevelopersPage\BuildersDevelopersPage.jsx
+  108:99  error  Parsing error: Unexpected token `>`. Did you mean `&gt;` or `{">"}`?
+
+C:\Users\KARANAM SAI\Desktop\Haajri\client\src\IndustryPages\ContractWorkforce\ManpowerContractorsPage\ManpowerContractorsPage.jsx
+  316:112  error  Parsing error: Unexpected token `>`. Did you mean `&gt;` or `{">"}`?
+
+C:\Users\KARANAM SAI\Desktop\Haajri\client\src\IndustryPages\Manufacturing\FactoriesPage\FactoriesPage.jsx
+  255:96  error  Parsing error: Unexpected token `>`. Did you mean `&gt;` or `{">"}`?
+
+C:\Users\KARANAM SAI\Desktop\Haajri\client\src\IndustryPages\Manufacturing\IndustrialContractorsPage\IndustrialContractorsPage.jsx
+  316:112  error  Parsing error: Unexpected token `>`. Did you mean `&gt;` or `{">"}`?
+
+C:\Users\KARANAM SAI\Desktop\Haajri\client\src\IndustryPages\Manufacturing\WarehouseTeamsPage\WarehouseTeamsPage.jsx
+  158:73  error  Parsing error: Unexpected token `>`. Did you mean `&gt;` or `{">"}`?
+
+C:\Users\KARANAM SAI\Desktop\Haajri\client\src\IndustryPages\RetailChains\MarbleStoneDealersPage\MarbleStoneDealersPage.jsx
+  250:96  error  Parsing error: Unexpected token `>`. Did you mean `&gt;` or `{">"}`?
+
+C:\Users\KARANAM SAI\Desktop\Haajri\client\src\InnovationPages\AIPredictConsolePage\AIPredictConsolePage.jsx
+  103:101  error  Parsing error: Expecting Unicode escape sequence \uXXXX
+
+C:\Users\KARANAM SAI\Desktop\Haajri\client\src\components\Awards\AwardsSection.jsx
+  13:11  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+  11 |   const pieces = Array.from({ length: 38 }, (_, i) => ({
+  12 |     id: i,
+> 13 |     left: Math.random() * 100 + '%',
+     |           ^^^^^^^^^^^^^ Cannot call impure function
+  14 |     delay: Math.random() * 3 + 's',
+  15 |     duration: (3 + Math.random() * 3) + 's',
+  16 |     size: (6 + Math.random() * 8) + 'px',                                                                           react-hooks/purity
+  14:12  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+  12 |     id: i,
+  13 |     left: Math.random() * 100 + '%',
+> 14 |     delay: Math.random() * 3 + 's',
+     |            ^^^^^^^^^^^^^ Cannot call impure function
+  15 |     duration: (3 + Math.random() * 3) + 's',
+  16 |     size: (6 + Math.random() * 8) + 'px',
+  17 |     color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],                                                   react-hooks/purity
+  15:20  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+  13 |     left: Math.random() * 100 + '%',
+  14 |     delay: Math.random() * 3 + 's',
+> 15 |     duration: (3 + Math.random() * 3) + 's',
+     |                    ^^^^^^^^^^^^^ Cannot call impure function
+  16 |     size: (6 + Math.random() * 8) + 'px',
+  17 |     color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+  18 |     rotate: Math.random() * 360 + 'deg',             react-hooks/purity
+  16:16  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+  14 |     delay: Math.random() * 3 + 's',
+  15 |     duration: (3 + Math.random() * 3) + 's',
+> 16 |     size: (6 + Math.random() * 8) + 'px',
+     |                ^^^^^^^^^^^^^ Cannot call impure function
+  17 |     color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+  18 |     rotate: Math.random() * 360 + 'deg',
+  19 |     shape: Math.random() > 0.5 ? 'rect' : 'circle',  react-hooks/purity
+  17:39  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+  15 |     duration: (3 + Math.random() * 3) + 's',
+  16 |     size: (6 + Math.random() * 8) + 'px',
+> 17 |     color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+     |                                       ^^^^^^^^^^^^^ Cannot call impure function
+  18 |     rotate: Math.random() * 360 + 'deg',
+  19 |     shape: Math.random() > 0.5 ? 'rect' : 'circle',
+  20 |   }));        react-hooks/purity
+  18:13  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+  16 |     size: (6 + Math.random() * 8) + 'px',
+  17 |     color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+> 18 |     rotate: Math.random() * 360 + 'deg',
+     |             ^^^^^^^^^^^^^ Cannot call impure function
+  19 |     shape: Math.random() > 0.5 ? 'rect' : 'circle',
+  20 |   }));
+  21 |                                                                               react-hooks/purity
+  19:12  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+  17 |     color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+  18 |     rotate: Math.random() * 360 + 'deg',
+> 19 |     shape: Math.random() > 0.5 ? 'rect' : 'circle',
+     |            ^^^^^^^^^^^^^ Cannot call impure function
+  20 |   }));
+  21 |
+  22 |   return (                                                                                                               react-hooks/purity
+
+C:\Users\KARANAM SAI\Desktop\Haajri\client\src\components\Bookademo\Bookademo.jsx
+   1:20  error  'useEffect' is defined but never used. Allowed unused vars must match /^[A-Z_]/u            no-unused-vars
+  66:10  error  'focused' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u     no-unused-vars
+  66:19  error  'setFocused' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+C:\Users\KARANAM SAI\Desktop\Haajri\client\src\components\Haajrifeatures\Haajrifeatures.jsx
+  111:9  error  'canvasRef' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             no-unused-vars
+  112:9  error  'animRef' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               no-unused-vars
+  137:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  135 |       color: ["#f5c842", "#ffa500", "#ffcc00", "#d4af37", "#ffe066"][Math.floor(Math.random() * 5)],
+  136 |     }));
+> 137 |     setParticles(pts);
+      |     ^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  138 |   }, []);
+  139 |
+  140 |   // Animate particles  react-hooks/set-state-in-effect
+
+C:\Users\KARANAM SAI\Desktop\Haajri\client\src\components\Hr\Hr.jsx
+  1:21  error  'useRef' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+C:\Users\KARANAM SAI\Desktop\Haajri\client\src\components\Reviewsslider\Reviewsslider.jsx
+  581:9  error  'timerRef' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+??? 22 problems (22 errors, 0 warnings)
+

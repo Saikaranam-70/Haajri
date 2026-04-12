@@ -256,88 +256,89 @@
 // }
 
 
-// import { useState, useEffect, useRef } from "react";
+// // import { useState, useEffect, useRef } from "react";
 import logo from '../../assets/logo-8-light.svg'
 import { useState, useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 
 /* ─── DATA ─────────────────────────────────────────────────────────────── */
 const NAV = {
   Products: [
-    { name: "Labour Suite",           desc: "Workforce attendance & labour control" },
-    { name: "Factory Suite",          desc: "Shift operations & payroll automation" },
-    { name: "Project Suite",          desc: "DPR & contractor reconciliation" },
-    { name: "Workforce Intelligence", desc: "Analytics & workforce insights" },
-    { name: "Supervisor Mobile App",  desc: "Field operations & reporting" },
+    { name: "Labour Suite", desc: "Workforce attendance & labour control", uri: "/labor-suite" },
+    { name: "Factory Suite", desc: "Shift operations & payroll automation", uri: "/factory-suite" },
+    { name: "Project Suite", desc: "DPR & contractor reconciliation", uri: "/project-suite" },
+    { name: "Workforce Intelligence", desc: "Analytics & workforce insights", uri: "/workflowintelligence" },
+    { name: "Supervisor Mobile App", desc: "Field operations & reporting", uri: "/supervisor" },
   ],
   Platform: [
-    { name: "Face ID Verification",      desc: "Liveness detection & anti-proxy system" },
-    { name: "Geo-Fence Engine",          desc: "Location-locked attendance zones" },
-    { name: "Policy & Rules Engine",     desc: "Leave, OT, late marks, outdoor duty" },
-    { name: "Attendance Intelligence",   desc: "Multi-in/out, shift and roster logic" },
-    { name: "Financial Control Layer",   desc: "Advances, imprest & expenses" },
-    { name: "Salary & Payroll Engine",   desc: "Automated salary sheet generation" },
-    { name: "Audit & Compliance",        desc: "PF, PT, MLW, ESIC, Form-11" },
-    { name: "Asset & Device Management", desc: "Device registry and tool tracking" },
-    { name: "Employee Finance System",   desc: "Personal loan & advance management" },
-    { name: "Operational Reporting",     desc: "Auto reports for HOD & management" },
+    { name: "Face ID Verification", desc: "Liveness detection & anti-proxy system", uri: "/face-verification" },
+    { name: "Geo-Fence Engine", desc: "Location-locked attendance zones", uri: "/geofencing" },
+    { name: "Policy & Rules Engine", desc: "Leave, OT, late marks, outdoor duty", uri: "/policy-rules" },
+    { name: "Attendance Intelligence", desc: "Multi-in/out, shift and roster logic", uri: "/attendance-intel" },
+    { name: "Financial Control Layer", desc: "Advances, imprest & expenses", uri: "/financial-control" },
+    { name: "Salary & Payroll Engine", desc: "Automated salary sheet generation", uri: "/salary-payroll" },
+    { name: "Audit & Compliance", desc: "PF, PT, MLW, ESIC, Form-11", uri: "/audit-compliance" },
+    { name: "Asset & Device Management", desc: "Device registry and tool tracking", uri: "/asset-device" },
+    { name: "Employee Finance System", desc: "Personal loan & advance management", uri: "/employee-finance" },
+    { name: "Operational Reporting", desc: "Auto reports for HOD & management", uri: "/operational-reporting" },
   ],
   Solutions: {
     columns: [
       {
         heading: "Construction",
         items: [
-          { name: "PMC",                   desc: "Project monitoring workforce control" },
-          { name: "General Contractors",   desc: "Site labour verification" },
-          { name: "Architects",            desc: "DPR & work evidence visibility" },
-          { name: "Builders & Developers", desc: "Multi-project manpower management" },
-          { name: "Government Tenders",    desc: "Compliance & labour audit" },
+          { name: "PMC", desc: "Project monitoring workforce control", uri: "/industry/construction/pmc" },
+          { name: "General Contractors", desc: "Site labour verification", uri: "/industry/construction/contractors" },
+          { name: "Architects", desc: "DPR & work evidence visibility", uri: "/industry/construction/architects" },
+          { name: "Builders & Developers", desc: "Multi-project manpower management", uri: "/industry/construction/builders" },
+          { name: "Government Tenders", desc: "Compliance & labour audit", uri: "/industry/construction/govt-tenders" },
         ],
       },
       {
         heading: "Manufacturing",
         items: [
-          { name: "Factories",               desc: "Shift discipline & attendance control" },
-          { name: "Plant Operations",        desc: "Workforce productivity monitoring" },
-          { name: "Warehouse Teams",         desc: "Labour and logistics management" },
-          { name: "Industrial Contractors",  desc: "Vendor workforce tracking" },
-          { name: "Corporate HR",            desc: "Payroll & compliance automation" },
+          { name: "Factories", desc: "Shift discipline & attendance control", uri: "/industry/manufacturing/factories" },
+          { name: "Plant Operations", desc: "Workforce productivity monitoring", uri: "/industry/manufacturing/plant-ops" },
+          { name: "Warehouse Teams", desc: "Labour and logistics management", uri: "/industry/manufacturing/warehouse" },
+          { name: "Industrial Contractors", desc: "Vendor workforce tracking", uri: "/industry/manufacturing/industrial-contractors" },
+          { name: "Corporate HR", desc: "Payroll & compliance automation", uri: "/industry/manufacturing/corporate-hr" },
         ],
       },
       {
         heading: "Contract Workforce",
         items: [
-          { name: "Staffing Companies",   desc: "Workforce deployment tracking" },
-          { name: "Facility Management",  desc: "Multi-client workforce control" },
-          { name: "Security Agencies",    desc: "Guard attendance monitoring" },
-          { name: "Manpower Contractors", desc: "Labour reconciliation system" },
+          { name: "Staffing Companies", desc: "Workforce deployment tracking", uri: "/industry/contract/staffing" },
+          { name: "Facility Management", desc: "Multi-client workforce control", uri: "/industry/contract/facility" },
+          { name: "Security Agencies", desc: "Guard attendance monitoring", uri: "/industry/contract/security" },
+          { name: "Manpower Contractors", desc: "Labour reconciliation system", uri: "/industry/contract/manpower" },
         ],
       },
       {
         heading: "Retail Chains",
         items: [
-          { name: "Marble & Stone Dealers",   desc: "Warehouse labour tracking" },
-          { name: "Plywood & Veneer Chains",  desc: "Store workforce monitoring" },
-          { name: "Building Material Stores", desc: "Staff and labour management" },
-          { name: "Showroom Networks",        desc: "Sales team attendance tracking" },
+          { name: "Marble & Stone Dealers", desc: "Warehouse labour tracking", uri: "/industry/retail/marble" },
+          { name: "Plywood & Veneer Chains", desc: "Store workforce monitoring", uri: "/industry/retail/plywood" },
+          { name: "Building Material Stores", desc: "Staff and labour management", uri: "/industry/retail/building-materials" },
+          { name: "Showroom Networks", desc: "Sales team attendance tracking", uri: "/industry/retail/showrooms" },
         ],
       },
     ],
   },
   Innovation: [
-    { name: "Haajri AI Chatbot",        desc: "Conversational workforce assistance" },
-    { name: "OCR Worker Registration",  desc: "0.5 second Aadhaar onboarding" },
-    { name: "AI Predict Console",       desc: "Workforce behavior prediction" },
-    { name: "Worker Grading System",    desc: "Skill and reliability scoring" },
-    { name: "Indent & Material System", desc: "PO based material inward tracking" },
-    { name: "Smart Devices",            desc: "Face terminals and IoT attendance devices" },
-    { name: "Karam ID App",             desc: "Worker identity & digital labour card" },
+    { name: "Haajri AI Chatbot", desc: "Conversational workforce assistance", uri: "/innovation/ai-chatbot" },
+    { name: "OCR Worker Registration", desc: "0.5 second Aadhaar onboarding", uri: "/innovation/ocr-registration" },
+    { name: "AI Predict Console", desc: "Workforce behavior prediction", uri: "/innovation/predict-console" },
+    { name: "Worker Grading System", desc: "Skill and reliability scoring", uri: "/innovation/grading-system" },
+    { name: "Indent & Material System", desc: "PO based material inward tracking", uri: "/innovation/material-system" },
+    { name: "Smart Devices", desc: "Face terminals and IoT attendance devices", uri: "/innovation/smart-devices" },
+    { name: "Karam ID App", desc: "Worker identity & digital labour card", uri: "/innovation/karam-id" },
   ],
   Company: [
-    { name: "About Haajri",    desc: "Vision and product story" },
-    { name: "About Vitorscape", desc: "Parent AI mechatronics company" },
-    { name: "Careers",         desc: "Join the Haajri team" },
-    { name: "Contact",         desc: "Sales and support" },
-    { name: "Partner Program", desc: "Implementation & channel partners" },
+    { name: "About Haajri", desc: "Vision and product story", uri: "/company/about-haajri" },
+    { name: "About Vitorscape", desc: "Parent AI mechatronics company", uri: "/company/about-vitorscape" },
+    { name: "Careers", desc: "Join the Haajri team", uri: "/company/careers" },
+    { name: "Contact", desc: "Sales and support", uri: "/company/contact" },
+    { name: "Partner Program", desc: "Implementation & channel partners", uri: "/company/partner-program" },
   ],
 };
 
@@ -359,7 +360,7 @@ const BurgerIcon = ({ open }) => (
       </>
     ) : (
       <>
-        <line x1="3" y1="6"  x2="17" y2="6"  stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        <line x1="3" y1="6" x2="17" y2="6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         <line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         <line x1="3" y1="14" x2="17" y2="14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
       </>
@@ -367,43 +368,45 @@ const BurgerIcon = ({ open }) => (
   </svg>
 );
 
-const DropItem = ({ name, desc }) => {
+const DropItem = ({ name, desc, uri }) => {
   const [hov, setHov] = useState(false);
   return (
-    <div
-      onMouseEnter={() => setHov(true)}
-      onMouseLeave={() => setHov(false)}
-      style={{
-        display: "flex", gap: 10, padding: "8px 10px", borderRadius: 8, cursor: "pointer",
-        background: hov ? "rgba(240,165,0,.09)" : "transparent",
-        transition: "background .16s",
-      }}
-    >
-      <span style={{
-        width: 5, height: 5, borderRadius: "50%", marginTop: 7, flexShrink: 0,
-        background: hov ? "#d4900a" : "rgba(0,0,0,.15)",
-        transition: "background .16s",
-      }} />
-      <div>
-        <div style={{
-          fontSize: 13, fontWeight: 500, fontFamily: "'Syne',sans-serif",
-          color: hov ? "#1a0f00" : "#3a2e10",
-          transition: "color .16s", lineHeight: 1.3,
-        }}>{name}</div>
-        <div style={{
-          fontSize: 11, color: "#a09060",
-          fontFamily: "'DM Sans',sans-serif", marginTop: 2,
-        }}>{desc}</div>
+    <Link to={uri || "/"} style={{ textDecoration: "none" }}>
+      <div
+        onMouseEnter={() => setHov(true)}
+        onMouseLeave={() => setHov(false)}
+        style={{
+          display: "flex", gap: 10, padding: "8px 10px", borderRadius: 8, cursor: "pointer",
+          background: hov ? "rgba(240,165,0,.09)" : "transparent",
+          transition: "background .16s",
+        }}
+      >
+        <span style={{
+          width: 5, height: 5, borderRadius: "50%", marginTop: 7, flexShrink: 0,
+          background: hov ? "#d4900a" : "rgba(0,0,0,.15)",
+          transition: "background .16s",
+        }} />
+        <div>
+          <div style={{
+            fontSize: 13, fontWeight: 500, fontFamily: "'Syne',sans-serif",
+            color: hov ? "#1a0f00" : "#3a2e10",
+            transition: "color .16s", lineHeight: 1.3,
+          }}>{name}</div>
+          <div style={{
+            fontSize: 11, color: "#a09060",
+            fontFamily: "'DM Sans',sans-serif", marginTop: 2,
+          }}>{desc}</div>
+        </div>
       </div>
-    </div>
+    </Link>
   );
 };
 
 const Panel = ({ name, data, open }) => {
-  const isSol      = name === "Solutions";
+  const isSol = name === "Solutions";
   const isPlatform = name === "Platform";
-  const isInno     = name === "Innovation";
-  const items      = Array.isArray(data) ? data : null;
+  const isInno = name === "Innovation";
+  const items = Array.isArray(data) ? data : null;
 
   return (
     <div style={{
@@ -466,34 +469,36 @@ const Panel = ({ name, data, open }) => {
   );
 };
 
-const MobSub = ({ name, desc }) => (
-  <div style={{
-    display: "flex", alignItems: "flex-start", gap: 9,
-    padding: "9px 12px", borderRadius: 8, cursor: "pointer",
-  }}>
-    <span style={{
-      width: 4, height: 4, borderRadius: "50%",
-      background: "rgba(0,0,0,.2)", marginTop: 7, flexShrink: 0,
-    }} />
-    <div>
-      <div style={{
-        fontSize: 13, fontWeight: 500, color: "#3a2e10",
-        fontFamily: "'Syne',sans-serif", lineHeight: 1.3,
-      }}>{name}</div>
-      <div style={{
-        fontSize: 11, color: "#a09060",
-        fontFamily: "'DM Sans',sans-serif", marginTop: 2,
-      }}>{desc}</div>
+const MobSub = ({ name, desc, uri }) => (
+  <Link to={uri || "/"} style={{ textDecoration: "none" }}>
+    <div style={{
+      display: "flex", alignItems: "flex-start", gap: 9,
+      padding: "9px 12px", borderRadius: 8, cursor: "pointer",
+    }}>
+      <span style={{
+        width: 4, height: 4, borderRadius: "50%",
+        background: "rgba(0,0,0,.2)", marginTop: 7, flexShrink: 0,
+      }} />
+      <div>
+        <div style={{
+          fontSize: 13, fontWeight: 500, color: "#3a2e10",
+          fontFamily: "'Syne',sans-serif", lineHeight: 1.3,
+        }}>{name}</div>
+        <div style={{
+          fontSize: 11, color: "#a09060",
+          fontFamily: "'DM Sans',sans-serif", marginTop: 2,
+        }}>{desc}</div>
+      </div>
     </div>
-  </div>
+  </Link>
 );
 
 /* ─── NAVBAR ────────────────────────────────────────────────────────────── */
 export default function Navbar() {
-  const [scrolled,   setScrolled]   = useState(false);
-  const [active,     setActive]     = useState(null);
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileExp,  setMobileExp]  = useState(null);
+  const [mobileExp, setMobileExp] = useState(null);
   const leaveTimer = useRef(null);
 
   useEffect(() => {
@@ -508,7 +513,7 @@ export default function Navbar() {
   }, [mobileOpen]);
 
   const enter = name => { clearTimeout(leaveTimer.current); setActive(name); };
-  const leave = ()   => { leaveTimer.current = setTimeout(() => setActive(null), 120); };
+  const leave = () => { leaveTimer.current = setTimeout(() => setActive(null), 120); };
 
   return (
     <>
@@ -583,34 +588,34 @@ export default function Navbar() {
           transition: "all .38s ease",
         }} /> */}
         <div style={{
-  position: "absolute",
-  inset: 0,
+          position: "absolute",
+          inset: 0,
 
-  // ✨ Glass base
-  background: scrolled
-    ? "linear-gradient(135deg, rgba(255,255,255,0.55), rgba(255,255,255,0.15))"
-    : "transparent",
+          // ✨ Glass base
+          background: scrolled
+            ? "linear-gradient(135deg, rgba(255,255,255,0.55), rgba(255,255,255,0.15))"
+            : "transparent",
 
-  // ✨ Strong blur for glass feel
-  backdropFilter: scrolled
-    ? "blur(18px) saturate(180%)"
-    : "none",
-  WebkitBackdropFilter: scrolled
-    ? "blur(18px) saturate(180%)"
-    : "none",
+          // ✨ Strong blur for glass feel
+          backdropFilter: scrolled
+            ? "blur(18px) saturate(180%)"
+            : "none",
+          WebkitBackdropFilter: scrolled
+            ? "blur(18px) saturate(180%)"
+            : "none",
 
-  // ✨ Subtle border glow
-  borderBottom: scrolled
-    ? "1px solid rgba(255,255,255,0.25)"
-    : "none",
+          // ✨ Subtle border glow
+          borderBottom: scrolled
+            ? "1px solid rgba(255,255,255,0.25)"
+            : "none",
 
-  // ✨ Inner shine (IMPORTANT)
-  boxShadow: scrolled
-    ? "inset 0 1px rgba(255,255,255,0.6), 0 8px 30px rgba(0,0,0,0.08)"
-    : "none",
+          // ✨ Inner shine (IMPORTANT)
+          boxShadow: scrolled
+            ? "inset 0 1px rgba(255,255,255,0.6), 0 8px 30px rgba(0,0,0,0.08)"
+            : "none",
 
-  transition: "all .4s ease",
-}} />
+          transition: "all .4s ease",
+        }} />
         {scrolled && (
           <div style={{
             position: "absolute", bottom: 0, left: 0, right: 0, height: 1,
@@ -626,7 +631,7 @@ export default function Navbar() {
         }}>
 
           {/* LOGO */}
-          <a href="/" style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: 5, flexShrink: 0 }}>
+          <Link to="/" style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: 5, flexShrink: 0 }}>
             <img
               src={logo}
               alt="Haajri"
@@ -649,7 +654,7 @@ export default function Navbar() {
                 boxShadow: "0 0 7px rgba(240,165,0,.55)",
               }} />
             </div>
-          </a>
+          </Link>
 
           {/* DESKTOP LINKS */}
           <div className="hn-desk" style={{ display: "flex", alignItems: "center", gap: 2 }}>
@@ -776,3 +781,5 @@ export default function Navbar() {
     </>
   );
 }
+
+
